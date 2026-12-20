@@ -49,21 +49,27 @@ st.set_page_config(
 # PROJECT PATHS
 # ============================================================
 
-PROJECT_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = Path(__file__).resolve().parent
 
-DATASET_PATH = (
-    PROJECT_DIR
-    / "dataset"
-    / "Edge_IoT_Predictive_Irrigation_Dataset.xlsx.xlsx"
-)
+DATASET_PATH = PROJECT_DIR / "Edge_IoT_Predictive_Irrigation_Dataset.xlsx.xlsx"
 
-MODEL_DIR = PROJECT_DIR / "model"
+MODEL_DIR = PROJECT_DIR
+
+LIVE_DATA_PATH = PROJECT_DIR / "results" / "live_sensor_data.json"
+
+def load_live_data():
+    if not LIVE_DATA_PATH.exists():
+        return None
+
+    try:
+        with open(LIVE_DATA_PATH, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except (json.JSONDecodeError, OSError):
+        return None
 
 MODEL_PATH = MODEL_DIR / "irrigation_lstm.keras"
 INPUT_SCALER_PATH = MODEL_DIR / "input_scaler.pkl"
 OUTPUT_SCALER_PATH = MODEL_DIR / "output_scaler.pkl"
-
-
 # ============================================================
 # CUSTOM CSS
 # ============================================================
